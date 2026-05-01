@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Student</title>
+
+<style>
+body{
+font-family:Segoe UI;
+background:#0f0f10;
+color:white;
+padding:20px;
+}
+
+.task{
+background:#111;
+padding:15px;
+margin:10px 0;
+border-radius:8px;
+display:flex;
+justify-content:space-between;
+align-items:center;
+color:white;
+}
+
+button{
+background:#4f7cff;
+border:none;
+padding:8px 14px;
+color:white;
+border-radius:6px;
+cursor:pointer;
+}
+</style>
+
+</head>
+<body>
+
+<h2>Student Tasks</h2>
+
+<div id="tasks"></div>
+
+<script>
+
+let user = localStorage.getItem("user")
+let tasksDiv = document.getElementById("tasks")
+
+function load(){
+
+let tasks = JSON.parse(localStorage.getItem("teacherTasks")) || []
+
+tasksDiv.innerHTML=""
+
+tasks.forEach((t,i)=>{
+
+tasksDiv.innerHTML += `
+<div class="task">
+${t}
+<button onclick="complete(${i})">Completed</button>
+</div>
+`
+
+})
+
+}
+
+function complete(i){
+
+let progress = JSON.parse(localStorage.getItem("progress")) || {}
+
+progress[user] = (progress[user] || 0) + 1
+
+localStorage.setItem("progress",JSON.stringify(progress))
+
+alert("Completed!")
+
+}
+
+load()
+
+</script>
+
+</body>
+</html>

@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mindease - Class Progress</title>
+
+<style>
+
+body{
+margin:0;
+font-family:Segoe UI;
+background:#0f0f10;
+color:white;
+}
+
+header{
+padding:18px;
+background:#1c1c20;
+font-size:20px;
+font-weight:600;
+letter-spacing:1px;
+}
+
+.container{
+padding:10px;
+}
+
+/* student row */
+
+.student{
+display:flex;
+align-items:center;
+padding:14px 10px;
+border-bottom:1px solid #1e1e1e;
+animation:fade .5s ease;
+}
+
+.student:hover{
+background:#bbbbdd;
+}
+
+/* avatar */
+
+.avatar{
+width:45px;
+height:45px;
+border-radius:50%;
+background:linear-gradient(45deg,#d71f9d,#39bdff);
+display:flex;
+align-items:center;
+justify-content:center;
+margin-right:15px;
+font-weight:bold;
+}
+
+/* name */
+
+.name{
+flex:1;
+font-size:15px;
+}
+
+/* progress */
+
+.progress{
+width:90px;
+height:6px;
+background:#4a3651;
+border-radius:10px;
+overflow:hidden;
+}
+
+.progress div{
+height:100%;
+background:linear-gradient(90deg,#40f387,#5fff77);
+animation:grow 1s ease;
+}
+
+@keyframes grow{
+from{width:0}
+}
+
+@keyframes fade{
+from{
+opacity:0;
+transform:translateY(10px);
+}
+}
+
+@media(max-width:600px){
+
+.name{
+font-size:14px;
+}
+
+.avatar{
+width:40px;
+height:40px;
+}
+
+}
+
+</style>
+</head>
+
+<body>
+
+<header>
+YESTERDAY PROJECT
+
+</header>
+
+<div class="container">
+
+<div class="student"><div class="avatar">B</div><div class="name">Baskar N</div><div class="progress"><div></div></div></div>
+<div class="student"><div class="avatar">D</div><div class="name">Dhanu Shri</div><div class="progress"><div></div></div></div>
+<div class="student"><div class="avatar">D</div><div class="name">dhanush</div><div class="progress"><div></div></div></div>
+<div class="student"><div class="avatar">D</div><div class="name">Dhivakar M</div><div class="progress"><div></div></div></div>
+<div class="student"><div class="avatar">D</div><div class="name">dhivi</div><div class="progress"><div></div></div></div>
+<div class="student"><div class="avatar">D</div><div class="name">Dinesh T</div><div class="progress"><div></div></div></div>
+<div class="student"><div class="avatar">G</div><div class="name">Gopi Manivel</div><div class="progress"><div></div></div></div>
+<div class="student"><div class="avatar">H</div><div class="name">Haripriya Priya</div><div class="progress"><div></div></div></div>
+<div class="student"><div class="avatar">H</div><div class="name">Harish Ahame</div><div class="progress"><div></div></div></div>
+<div class="student"><div class="avatar">H</div><div class="name">Havijan</div><div class="progress"><div></div></div></div>
+<div class="student"><div class="avatar">H</div><div class="name">Hema Thangaraj</div><div class="progress"><div></div></div></div>
+<div class="student"><div class="avatar">J</div><div class="name">Janani Sundhar</div><div class="progress"><div></div></div></div>
+<div class="student"><div class="avatar">J</div><div class="name">Jayasree S</div><div class="progress"><div></div></div></div>
+<div class="student"><div class="avatar">K</div><div class="name">Kaavika ashok</div><div class="progress"><div></div></div></div>
+<div class="student"><div class="avatar">K</div><div class="name">Kamalesh S</div><div class="progress"><div></div></div></div>
+<div class="student"><div class="avatar">K</div><div class="name">Kanika Balamurugan</div><div class="progress"><div></div></div></div>
+<div class="student"><div class="avatar">K</div><div class="name">Karishma S</div><div class="progress"><div></div></div></div>
+<div class="student"><div class="avatar">K</div><div class="name">Karthick A</div><div class="progress"><div></div></div></div>
+<div class="student"><div class="avatar">K</div><div class="name">Kaviprabha</div><div class="progress"><div></div></div></div>
+<div class="student"><div class="avatar">K</div><div class="name">Kowsik Raj</div><div class="progress"><div></div></div></div>
+<div class="student"><div class="avatar">L</div><div class="name">Libika</div><div class="progress"><div></div></div></div>
+<div class="student"><div class="avatar">L</div><div class="name">Latchaya</div><div class="progress"><div></div></div></div>
+<div class="student"><div class="avatar">L</div><div class="name">Logitha</div><div class="progress"><div></div></div></div>
+<div class="student"><div class="avatar">M</div><div class="name">Maha Lakshmi</div><div class="progress"><div></div></div></div>
+<div class="student"><div class="avatar">M</div><div class="name">Mahathi Chandrasekaran</div><div class="progress"><div></div></div></div>
+<div class="student"><div class="avatar">N</div><div class="name">Nitin S D</div><div class="progress"><div></div></div></div>
+<div class="student"><div class="avatar">P</div><div class="name">Padmashree Padmashree</div><div class="progress"><div></div></div></div>
+<div class="student"><div class="avatar">P</div><div class="name">Prathish S</div><div class="progress"><div></div></div></div>
+<div class="student"><div class="avatar">P</div><div class="name">Pujaa .M</div><div class="progress"><div></div></div></div>
+<div class="student"><div class="avatar">R</div><div class="name">Raguvaran P</div><div class="progress"><div></div></div></div>
+<div class="student"><div class="avatar">R</div><div class="name">Rajeshwari Sudhagar</div><div class="progress"><div></div></div></div>
+<div class="student"><div class="avatar">R</div><div class="name">Ranjith Kumar</div><div class="progress"><div></div></div></div>
+<div class="student"><div class="avatar">S</div><div class="name">Sabari</div><div class="progress"><div></div></div></div>
+<div class="student"><div class="avatar">S</div><div class="name">Sangeetha Mkds2007</div><div class="progress"><div></div></div></div>
+<div class="student"><div class="avatar">S</div><div class="name">Senthil</div><div class="progress"><div></div></div></div>
+<div class="student"><div class="avatar">S</div><div class="name">Shalini K</div><div class="progress"><div></div></div></div>
+<div class="student"><div class="avatar">S</div><div class="name">sowmiya ramalingamm</div><div class="progress"><div></div></div></div>
+<div class="student"><div class="avatar">T</div><div class="name">ThiruMurugan</div><div class="progress"><div></div></div></div>
+<div class="student"><div class="avatar">V</div><div class="name">Vaishnavi N</div><div class="progress"><div></div></div></div>
+<div class="student"><div class="avatar">V</div><div class="name">Vasantha Kumar</div><div class="progress"><div></div></div></div>
+<div class="student"><div class="avatar">V</div><div class="name">Velu B</div><div class="progress"><div></div></div></div>
+<div class="student"><div class="avatar">V</div><div class="name">Venu Priyan S</div><div class="progress"><div></div></div></div>
+<div class="student"><div class="avatar">R</div><div class="name">Ragul</div><div class="progress"><div></div></div></div>
+
+</div>
+<script>
+
+let progress = JSON.parse(localStorage.getItem("progress")) || {}
+
+document.querySelectorAll(".student").forEach(student=>{
+
+let name = student.querySelector(".name").innerText.trim()
+
+let completed = progress[name] || 0
+
+let bar = student.querySelector(".progress div")
+
+if(bar){
+bar.style.width = (completed * 20) + "%"
+}
+
+})
+
+</script>
+</body>
+</html>

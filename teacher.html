@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Teacher</title>
+
+<style>
+body{
+font-family:Segoe UI;
+background:#0f0f10;
+color:white;
+padding:20px;
+}
+
+.card{
+background:#18181c;
+padding:20px;
+border-radius:12px;
+}
+
+input{
+width:100%;
+padding:10px;
+margin-top:10px;
+border-radius:8px;
+border:none;
+}
+
+button{
+margin-top:10px;
+padding:10px;
+background:#6c8cff;
+border:none;
+color:white;
+border-radius:8px;
+}
+
+.task{
+background:#242428;
+padding:10px;
+margin-top:10px;
+border-radius:8px;
+}
+</style>
+
+</head>
+<body>
+
+<div class="card">
+<h2>Teacher - Add Task</h2>
+
+<input id="task" placeholder="Enter task">
+<button onclick="add()">Post Task</button>
+
+<div id="list"></div>
+
+</div>
+
+<script>
+
+function add(){
+
+let task=document.getElementById("task").value
+
+let tasks=JSON.parse(localStorage.getItem("teacherTasks")) || []
+
+tasks.push(task)
+
+localStorage.setItem("teacherTasks",JSON.stringify(tasks))
+
+show()
+
+}
+
+function show(){
+
+let tasks=JSON.parse(localStorage.getItem("teacherTasks")) || []
+
+list.innerHTML=""
+
+tasks.forEach(t=>{
+list.innerHTML += `<div class="task">${t}</div>`
+})
+
+}
+
+show()
+
+</script>
+
+</body>
+</html>

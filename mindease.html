@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mindease</title>
+
+<style>
+
+body{
+margin:0;
+font-family:Segoe UI;
+background:linear-gradient(135deg,#0f0f10,#1a1a1d);
+color:white;
+}
+
+/* header */
+
+header{
+display:flex;
+justify-content:space-between;
+align-items:center;
+padding:18px;
+background:#1c1c20;
+}
+
+
+.title{
+font-size:20px;
+font-weight:600;
+}
+
+.btn{
+background:#6c8cff;
+padding:8px 14px;
+border-radius:8px;
+text-decoration:none;
+color:white;
+font-size:14px;
+}
+
+/* container */
+
+.container{
+padding:15px;
+}
+
+/* card */
+
+.card{
+background:#18181c;
+padding:20px;
+border-radius:15px;
+margin-bottom:15px;
+box-shadow:0 10px 20px rgba(0,0,0,.3);
+animation:fade .6s ease;
+}
+
+@keyframes fade{
+from{
+opacity:0;
+transform:translateY(20px);
+}
+}
+
+/* timer */
+
+.timer{
+text-align:center;
+}
+
+.time{
+font-size:40px;
+margin:10px 0;
+}
+
+button{
+background:#6c8cff;
+border:none;
+color:white;
+padding:8px 14px;
+margin:5px;
+border-radius:8px;
+cursor:pointer;
+}
+
+/* task */
+
+input{
+width:100%;
+padding:10px;
+border-radius:8px;
+border:none;
+margin-top:10px;
+background:#242428;
+color:white;
+}
+
+.task{
+display:flex;
+align-items:center;
+justify-content:space-between;
+background:#242428;
+padding:10px;
+margin-top:10px;
+border-radius:10px;
+animation:slide .3s ease;
+}
+
+@keyframes slide{
+from{
+opacity:0;
+transform:translateX(-20px);
+}
+}
+
+.complete{
+background:#22c55e;
+}
+
+/* progress */
+
+.progress{
+margin-top:10px;
+font-size:14px;
+opacity:.8;
+}
+
+@media(max-width:600px){
+
+.time{
+font-size:32px;
+}
+
+}
+.sidebar{
+position:fixed;
+left:0;
+top:0;
+width:220px;
+height:100%;
+background:#111827;
+padding:20px;
+}
+
+.sidebar h2{
+color:white;
+margin-bottom:20px;
+}
+
+.sidebar a{
+display:block;
+color:#ccc;
+padding:12px;
+text-decoration:none;
+border-radius:8px;
+margin-bottom:5px;
+}
+
+.sidebar a:hover{
+background:#4f7cff;
+color:white;
+}
+
+
+body{
+margin-left:240px;
+background:#0f0f14;
+color:white;
+font-family:Segoe UI;
+}
+
+</style>
+</head>
+
+<body>
+
+<header>
+<div class="sidebar">
+<h2>MINDEASE</h2>
+
+<a href="mindease.html">🏠 Dashboard</a>
+<a href="student.html">📝 Student Tasks</a>
+<a href="teacher.html">👩‍🏫 Teacher</a>
+<a href="progress.html">📊 Progress</a>
+<a href="ranking.html">🏆 Ranking</a>
+<a href="loginmind.html">🚪 Logout</a>
+
+</div>
+</header>
+
+<div class="container">
+
+<!-- Timer -->
+
+<div class="card timer">
+<h3>Study Timer</h3>
+<div class="time" id="time">25:00</div>
+
+<button onclick="start()">Start</button>
+<button onclick="reset()">Reset</button>
+</div>
+
+<!-- Tasks -->
+
+<div class="card">
+<h3>Today's Tasks</h3>
+
+<input type="text" id="taskInput" placeholder="Enter your task...">
+
+<button onclick="addTask()">Add Task</button>
+
+<div id="taskList"></div>
+
+<div class="progress" id="progress">
+0 completed
+</div>
+
+</div>
+
+</div>
+
+<script>
+    document.getElementById("welcome").innerText =
+"Welcome " + localStorage.getItem("user")
+
+let time=1500
+let timer
+
+function start(){
+timer=setInterval(()=>{
+let m=Math.floor(time/60)
+let s=time%60
+
+document.getElementById("time").innerText=
+`${m}:${s<10?"0":""}${s}`
+
+time--
+},1000)
+}
+
+function reset(){
+clearInterval(timer)
+time=1500
+document.getElementById("time").innerText="25:00"
+}
+
+let completed=0
+
+function addTask(){
+
+let text=document.getElementById("taskInput").value
+
+if(text==="") return
+
+let div=document.createElement("div")
+
+div.className="task"
+
+div.innerHTML=`
+<span>${text}</span>
+<button onclick="completeTask(this)">Done</button>
+`
+
+document.getElementById("taskList").appendChild(div)
+
+document.getElementById("taskInput").value=""
+
+}
+
+function completeTask(btn){
+
+btn.parentElement.style.textDecoration="line-through"
+btn.classList.add("complete")
+btn.innerText="Completed"
+
+completed++
+
+document.getElementById("progress").innerText=
+completed+" completed"
+
+}
+
+</script>
+
+</body>
+</html>
